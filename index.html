@@ -6,6 +6,16 @@
 <title>Para Isabelle ♡</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --pink: #e99caf;
+    --dark-pink: #c96f89;
+    --light: #fff6f8;
+    --text: #62434d;
+    --white: #ffffff;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -17,9 +27,9 @@ html {
 }
 
 body {
-    font-family: Georgia, serif;
-    background: #fff5f8;
-    color: #684b56;
+    background: var(--light);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
 }
 
@@ -32,319 +42,468 @@ button {
     display: none !important;
 }
 
-/* TELA DE SENHA */
-
-#passwordScreen {
+#access {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 25px;
-    text-align: center;
-    background: linear-gradient(140deg, #fff1f5, #ffe0eb);
+    background:
+        radial-gradient(circle at top left, #ffe0e8, transparent 45%),
+        radial-gradient(circle at bottom right, #f9d2df, transparent 45%),
+        #fff7f9;
 }
 
-.passwordBox {
+.access-card {
     width: 100%;
-    max-width: 390px;
-    padding: 38px 25px;
-    border-radius: 25px;
-    background: rgba(255,255,255,.85);
-    box-shadow: 0 10px 40px #d9a9b955;
+    max-width: 480px;
+    padding: 55px 35px;
+    text-align: center;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 15px 60px #d98b9d25;
 }
 
-.passwordBox h1 {
-    font-size: 30px;
+.access-card .heart {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.access-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
     margin-bottom: 15px;
-    font-weight: normal;
 }
 
-.passwordBox p {
-    margin-bottom: 25px;
-    line-height: 1.7;
+.access-card p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 28px;
 }
 
 input {
     width: 100%;
-    padding: 15px;
-    border: 1px solid #edc3d1;
-    border-radius: 12px;
-    font-size: 18px;
+    padding: 18px;
+    border: 1px solid #f1c4d0;
+    border-radius: 15px;
+    font-size: 20px;
     text-align: center;
     outline: none;
-    color: #684b56;
-    background: white;
+    letter-spacing: 8px;
+    color: var(--text);
 }
 
-.mainButton {
+.primary {
     border: none;
-    background: #d98ba7;
+    padding: 17px 30px;
+    background: var(--pink);
     color: white;
-    padding: 14px 25px;
     border-radius: 30px;
     font-size: 16px;
-    margin-top: 18px;
+    font-weight: 700;
+    margin-top: 20px;
     transition: .3s;
 }
 
-.mainButton:active {
-    transform: scale(.96);
+.primary:hover {
+    background: var(--dark-pink);
+    transform: translateY(-3px);
 }
 
-#wrongPassword {
-    color: #c44e70;
+#error {
+    color: #d34f70;
     margin-top: 15px;
     font-size: 14px;
 }
 
-/* CABEÇALHO */
+/* SITE */
 
 header {
-    padding: 25px 15px;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    background: #fff0f5;
+    padding: 70px 25px;
+    background:
+        linear-gradient(#fff5f8bb, #fff5f8bb),
+        radial-gradient(circle at 20% 20%, #f8c7d4, transparent 40%),
+        radial-gradient(circle at 80% 80%, #f2bdcd, transparent 40%);
 }
 
-header h1 {
-    font-size: 27px;
-    font-weight: normal;
+.hero {
+    max-width: 850px;
 }
 
-header p {
-    margin-top: 8px;
+.eyebrow {
+    color: var(--dark-pink);
+    text-transform: uppercase;
+    letter-spacing: 4px;
     font-size: 12px;
-    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 25px;
 }
 
-/* SEÇÕES */
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 9vw, 90px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+.scroll {
+    margin-top: 60px;
+    color: var(--dark-pink);
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fffafbee;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #f6dce3;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    padding: 9px 13px;
+    border-radius: 20px;
+}
+
+nav a:hover {
+    background: #fbe2e9;
+}
 
 section {
-    padding: 75px 22px;
-    text-align: center;
-    max-width: 850px;
+    padding: 100px 25px;
+}
+
+.container {
+    max-width: 900px;
     margin: auto;
 }
 
-section h2 {
-    font-size: 28px;
-    font-weight: normal;
+.section-label {
+    color: var(--dark-pink);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: clamp(34px, 6vw, 55px);
     margin-bottom: 25px;
-    color: #a65e7b;
 }
 
-section p {
-    font-size: 17px;
-    line-height: 1.9;
-    margin: 13px auto;
-    max-width: 620px;
-}
-
-.divider {
-    color: #d98ba7;
-    font-size: 24px;
-    letter-spacing: 10px;
-    margin: 25px;
-}
-
-/* LINHA DO TEMPO */
-
-.timeline {
-    text-align: left;
-    max-width: 540px;
-    margin: 35px auto 0;
-}
-
-.event {
-    border-left: 2px solid #e6a8bd;
-    padding: 5px 0 28px 23px;
-    position: relative;
-}
-
-.event::before {
-    content: "♡";
-    position: absolute;
-    left: -12px;
-    top: 0;
-    color: #d98ba7;
-    background: #fff5f8;
-    font-size: 20px;
-}
-
-.event h3 {
-    color: #b76c88;
+.section-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
     font-size: 18px;
-    margin-bottom: 8px;
+    line-height: 1.9;
 }
-
-/* CARTÕES */
 
 .card {
     background: white;
-    border-radius: 22px;
-    padding: 30px 23px;
-    margin: 20px auto;
-    max-width: 600px;
-    box-shadow: 0 8px 30px #d9a9b922;
+    border: 1px solid #f5dce3;
+    border-radius: 25px;
+    padding: 35px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 30px #d98b9d10;
 }
 
-.heart {
-    font-size: 40px;
-    color: #d98ba7;
-    animation: pulse 2s infinite;
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #a95c73;
 }
 
-@keyframes pulse {
-    0%,100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.15);
-    }
+.card p {
+    font-size: 17px;
+    line-height: 2;
 }
 
-/* ENVELOPE */
-
-.envelope {
-    margin: 35px auto;
-    width: 220px;
-    height: 145px;
-    background: #eab0c4;
-    border-radius: 10px;
+.timeline {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 8px 20px #d9a9b955;
-    cursor: pointer;
+    max-width: 700px;
+    margin: auto;
+}
+
+.timeline-item {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--pink);
+}
+
+.timeline-item span {
+    color: var(--dark-pink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.timeline-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.timeline-item p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.reason {
+    background: white;
+    padding: 30px;
+    border-radius: 22px;
+    text-align: center;
+    border: 1px solid #f5dce3;
     transition: .3s;
 }
 
-.envelope:active {
-    transform: scale(.96);
+.reason:hover {
+    transform: translateY(-5px);
 }
 
-.envelope::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-left: 110px solid transparent;
-    border-right: 110px solid transparent;
-    border-top: 85px solid #d98ba7;
+.reason .emoji {
+    font-size: 38px;
+    margin-bottom: 15px;
 }
 
-.envelope span {
-    position: relative;
-    z-index: 2;
-    font-size: 35px;
-    margin-top: 35px;
+.reason h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
 }
 
-#letter {
-    max-width: 600px;
-    margin: 25px auto;
-    padding: 30px 23px;
-    background: white;
-    border-radius: 18px;
-    line-height: 2;
-    box-shadow: 0 8px 30px #d9a9b922;
-    animation: appear .7s ease;
-}
-
-/* ANIMAÇÕES */
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.fade {
-    animation: appear 1s ease;
-}
-
-.flowers {
-    font-size: 55px;
-    margin: 25px;
-    animation: sway 3s infinite ease-in-out;
-}
-
-@keyframes sway {
-    0%,100% {
-        transform: rotate(-5deg);
-    }
-    50% {
-        transform: rotate(5deg);
-    }
-}
-
-/* RESPOSTAS */
-
-.choices {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    max-width: 300px;
-    margin: 30px auto;
-}
-
-.choice {
-    padding: 15px;
-    border-radius: 30px;
-    border: 1px solid #e5a6bb;
-    background: white;
-    color: #a65e7b;
-    font-size: 17px;
-    transition: .2s;
-}
-
-.choice:hover {
-    background: #fce3ec;
-}
-
-.choice:active {
-    transform: scale(.97);
-}
-
-#answerMessage {
-    margin-top: 25px;
-    color: #a65e7b;
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-/* RODAPÉ */
-
-footer {
-    text-align: center;
-    padding: 35px 15px;
-    background: #fff0f5;
-    font-size: 14px;
+.reason p {
+    font-size: 15px;
     line-height: 1.8;
 }
 
-/* CELULAR */
+.highlight {
+    background: linear-gradient(135deg, #fce4eb, #fff);
+    border-radius: 30px;
+    padding: 50px 35px;
+    text-align: center;
+    margin-top: 40px;
+}
 
-@media (max-width: 480px) {
+.highlight p {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    line-height: 1.7;
+}
+
+.letter {
+    background: white;
+    border-radius: 28px;
+    padding: 45px;
+    box-shadow: 0 15px 50px #d98b9d15;
+    border: 1px solid #f4dce3;
+}
+
+.letter h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: #b9657e;
+    margin: 35px 0 15px;
+}
+
+.letter h3:first-child {
+    margin-top: 0;
+}
+
+.letter p {
+    font-size: 17px;
+    line-height: 2.15;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.signature {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-top: 40px;
+    color: var(--dark-pink);
+}
+
+.surprise {
+    background: white;
+    border-radius: 25px;
+    padding: 35px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.surprise button {
+    background: #f8dce5;
+    border: none;
+    color: #a95c73;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.surprise p {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+#proposal {
+    background: linear-gradient(140deg, #fce4eb, #fff7f9);
+    text-align: center;
+}
+
+.proposal-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    border-radius: 30px;
+    padding: 55px 30px;
+    box-shadow: 0 15px 50px #d98b9d18;
+}
+
+.proposal-box h2 {
+    font-size: clamp(35px, 7vw, 58px);
+}
+
+.proposal-box p {
+    font-size: 18px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 350px;
+    margin: 35px auto 0;
+}
+
+.answers button {
+    border: none;
+    border-radius: 30px;
+    padding: 18px;
+    font-size: 17px;
+    font-weight: 700;
+    background: var(--pink);
+    color: white;
+    transition: .3s;
+}
+
+.answers button:hover {
+    transform: scale(1.04);
+    background: var(--dark-pink);
+}
+
+.answers button:nth-child(2) {
+    background: #f7e8ed;
+    color: #a95c73;
+}
+
+.answers button:nth-child(3) {
+    background: #fff;
+    color: #a95c73;
+    border: 1px solid #f1c4d0;
+}
+
+#answerMessage {
+    margin-top: 30px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    background: #fff;
+    font-size: 14px;
+    line-height: 2;
+}
+
+#admin {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 20;
+    border: none;
+    background: white;
+    color: #a95c73;
+    border: 1px solid #f1c4d0;
+    border-radius: 25px;
+    padding: 12px 17px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+@media(max-width:650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .letter {
+        padding: 28px 23px;
+    }
+
+    .card {
+        padding: 27px;
+    }
+
     section {
-        padding: 60px 20px;
+        padding: 75px 20px;
     }
 
-    section h2 {
-        font-size: 25px;
-    }
-
-    section p {
+    .letter p {
         font-size: 16px;
     }
 
-    .passwordBox h1 {
-        font-size: 27px;
+    nav {
+        gap: 2px;
+    }
+
+    nav a {
+        font-size: 11px;
+        padding: 8px;
     }
 }
 </style>
@@ -354,426 +513,705 @@ footer {
 
 <!-- SENHA -->
 
-<div id="passwordScreen">
-
-    <div class="passwordBox">
-
+<div id="access">
+    <div class="access-card">
         <div class="heart">♡</div>
-
-        <h1>Uma surpresa para você</h1>
-
+        <div class="eyebrow">Uma surpresa especial</div>
+        <h1>Oi, Isabelle.</h1>
         <p>
-            Algumas coisas são especiais demais
-            para serem abertas por qualquer pessoa.
-
-            <br><br>
-
-            Digite a senha para continuar.
+            Preparei uma coisinha para você.
+            Mas antes de entrar, existe uma pequena senha...
         </p>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Digite a senha"
-            inputmode="numeric"
-        >
+        <input id="password" type="password" maxlength="4"
+        placeholder="••••" inputmode="numeric">
 
-        <button class="mainButton" onclick="checkPassword()">
+        <button class="primary" onclick="enterSite()">
             Entrar ♡
         </button>
 
-        <div id="wrongPassword"></div>
-
+        <div id="error"></div>
     </div>
-
 </div>
 
-<!-- SITE PRINCIPAL -->
+<!-- SITE -->
 
 <div id="website" class="hidden">
 
-<header>
+<header id="inicio">
+    <div class="hero">
+        <div class="eyebrow">Feito com carinho, para alguém especial</div>
 
-    <h1>Para Isabelle ♡</h1>
+        <h1>Para você,<br>Isabelle. ♡</h1>
 
-    <p>UM PEQUENO UNIVERSO FEITO PARA VOCÊ</p>
+        <p>
+            Existem coisas que são difíceis de explicar com palavras.
+            Mesmo assim, tentei reunir algumas delas aqui.
+            Cada detalhe desta página foi pensado especialmente para você.
+        </p>
 
+        <div class="scroll">Continue descobrindo ↓</div>
+    </div>
 </header>
 
-<!-- INÍCIO -->
-
-<section class="fade">
-
-    <div class="heart">♡</div>
-
-    <h2>Oi, Isabelle.</h2>
-
-    <p>
-        Talvez você não imagine o quanto uma pessoa
-        possa se tornar especial sem nem perceber.
-    </p>
-
-    <p>
-        Mas eu queria dedicar um pequeno espaço
-        para contar um pouquinho do que sinto.
-    </p>
-
-    <div class="divider">✧ ♡ ✧</div>
-
-    <button class="mainButton"
-        onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
-
-        Quero te contar uma coisa
-
-    </button>
-
-</section>
+<nav>
+    <a href="#historia">Nossa história</a>
+    <a href="#datas">Datas</a>
+    <a href="#admiro">O que admiro</a>
+    <a href="#pensamentos">Pensamentos</a>
+    <a href="#carta">A carta</a>
+    <a href="#pedido">O pedido</a>
+</nav>
 
 <!-- HISTÓRIA -->
 
-<section id="story">
+<section id="historia">
+<div class="container">
 
-    <h2>Onde tudo começou</h2>
+    <div class="section-label">Capítulo 01</div>
+    <h2>Como tudo começou</h2>
 
-    <p>
-        Algumas histórias começam de maneiras simples.
-        A nossa também teve seus pequenos momentos.
+    <p class="section-intro">
+        Às vezes, uma pessoa começa a ocupar um espaço na nossa vida
+        sem que a gente perceba exatamente quando isso aconteceu.
+        E, quando percebemos, ela já se tornou alguém muito especial.
+    </p>
+
+    <div class="card">
+        <h3>Uma mudança que eu não esperava</h3>
+
+        <p>
+            Eu não imaginava que você se tornaria alguém tão importante
+            para mim. No começo, talvez eu nem conseguisse explicar
+            direito o que estava acontecendo. Só sei que, aos poucos,
+            comecei a reparar mais em você, no seu jeito, nas suas
+            palavras e nas pequenas coisas que fazem você ser quem é.
+        </p>
+        <br>
+        <p>
+            E foi assim que algo que parecia simples começou a ganhar
+            um significado diferente. Conversar com você passou a ser
+            uma das partes que eu mais gosto dos meus dias.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>O que eu mais gosto nisso tudo</h3>
+
+        <p>
+            Não é apenas sobre gostar de alguém. É sobre encontrar uma
+            pessoa cuja presença consegue deixar momentos comuns
+            mais interessantes. É sobre ter vontade de contar coisas,
+            compartilhar pensamentos e descobrir cada vez mais sobre
+            alguém.
+        </p>
+        <br>
+        <p>
+            E, quando penso em tudo isso, é você que vem à minha cabeça.
+            Talvez eu não saiba explicar perfeitamente, mas sei que
+            gosto muito de ter você na minha vida.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- DATAS -->
+
+<section id="datas" style="background:#fff;">
+<div class="container">
+
+    <div class="section-label">Capítulo 02</div>
+    <h2>Algumas datas especiais</h2>
+
+    <p class="section-intro">
+        Algumas datas podem parecer comuns para qualquer outra pessoa,
+        mas acabam ganhando um significado diferente quando fazem
+        parte de uma história.
     </p>
 
     <div class="timeline">
 
-        <div class="event">
-
-            <h3>19 de setembro de 2026</h3>
-
+        <div class="timeline-item">
+            <span>19 DE SETEMBRO DE 2026</span>
+            <h3>O começo de tudo ♡</h3>
             <p>
-                O dia em que comecei a gostar de você.
-                Talvez naquela época eu ainda não imaginasse
-                o quanto você se tornaria especial para mim.
+                Foi nesse dia que comecei a gostar de você.
+                Talvez você nem imaginasse, mas alguma coisa mudou
+                na maneira como eu te enxergava.
             </p>
-
         </div>
 
-        <div class="event">
-
-            <h3>12 de outubro de 2026</h3>
-
+        <div class="timeline-item">
+            <span>12 DE OUTUBRO DE 2026</span>
+            <h3>Uma conversa pessoalmente</h3>
             <p>
-                Nossa primeira conversa pessoalmente,
-                durante aquele passeio da escola.
-                Um momento simples, mas que ficou guardado
-                na minha memória.
+                Nossa primeira conversa pessoalmente, durante
+                aquele passeio da escola. Um daqueles momentos
+                que acabaram ficando guardados na minha memória.
             </p>
-
         </div>
 
-        <div class="event">
-
-            <h3>31 de outubro de 2026</h3>
-
+        <div class="timeline-item">
+            <span>31 DE OUTUBRO DE 2026</span>
+            <h3>Uma mensagem que marcou</h3>
             <p>
-                O dia em que finalmente te mandei mensagem.
-                E, de alguma forma, nossas conversas
-                começaram a ganhar um espaço especial
-                nos meus dias.
+                O dia da nossa primeira mensagem.
+                Mais um pequeno acontecimento que, para mim,
+                acabou fazendo parte dessa história.
             </p>
-
         </div>
 
     </div>
 
+    <div class="highlight">
+        <p>
+            Não sei quantas datas importantes ainda vamos criar,
+            mas gosto da ideia de que esta história ainda pode
+            ter muitos capítulos.
+        </p>
+    </div>
+
+</div>
 </section>
 
 <!-- ADMIRAÇÃO -->
 
-<section>
+<section id="admiro">
+<div class="container">
 
-    <h2>O que eu admiro em você</h2>
+    <div class="section-label">Capítulo 03</div>
+    <h2>Coisas que admiro em você</h2>
 
-    <div class="card">
+    <p class="section-intro">
+        Eu poderia tentar escolher apenas uma coisa,
+        mas a verdade é que existem vários detalhes
+        que fazem você ser tão especial aos meus olhos.
+    </p>
 
-        <div class="heart">♡</div>
+    <div class="grid">
 
-        <p>
-            Eu gosto do seu jeito, da sua personalidade,
-            da maneira como você conversa e da sua
-            gentileza.
-        </p>
+        <div class="reason">
+            <div class="emoji">♡</div>
+            <h3>Seu jeito</h3>
+            <p>
+                Gosto da sua personalidade, da maneira como você age
+                e de como consegue ser você mesma.
+            </p>
+        </div>
 
-        <p>
-            Gosto do seu sorriso, dos seus olhos
-            e até das suas mechinhas claras no cabelo.
-        </p>
+        <div class="reason">
+            <div class="emoji">💬</div>
+            <h3>Sua maneira de falar</h3>
+            <p>
+                Gosto de conversar com você. Até assuntos simples
+                ficam mais legais quando é você do outro lado.
+            </p>
+        </div>
 
-        <p>
-            Mas a verdade é que não é uma característica
-            específica. É o conjunto de tudo que faz
-            você ser você.
-        </p>
+        <div class="reason">
+            <div class="emoji">🌷</div>
+            <h3>Sua gentileza</h3>
+            <p>
+                Admiro o quanto você pode ser fofa, gentil
+                e agradável com as pessoas.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="emoji">✨</div>
+            <h3>Seu cabelo</h3>
+            <p>
+                Inclusive aquela sua mecha descolorida.
+                É um daqueles detalhes que eu simplesmente adoro.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="emoji">😊</div>
+            <h3>Seu sorriso</h3>
+            <p>
+                Seu sorriso é uma das coisas mais bonitas
+                que eu poderia mencionar aqui.
+            </p>
+        </div>
+
+        <div class="reason">
+            <div class="emoji">👀</div>
+            <h3>Seus olhos</h3>
+            <p>
+                São daqueles detalhes que chamam minha atenção
+                e que eu dificilmente deixaria de notar.
+            </p>
+        </div>
 
     </div>
 
+    <div class="highlight">
+        <p>
+            E, sinceramente, não acho que conseguiria terminar
+            essa lista. Sempre aparece mais alguma coisa
+            que me faz gostar de você.
+        </p>
+    </div>
+
+</div>
 </section>
 
 <!-- PENSAMENTOS -->
 
-<section>
+<section id="pensamentos" style="background:#fff;">
+<div class="container">
 
-    <h2>Coisas que passam pela minha cabeça</h2>
+    <div class="section-label">Capítulo 04</div>
+    <h2>Você aparece nos meus pensamentos</h2>
+
+    <p class="section-intro">
+        Tem uma coisa que acontece comigo e que eu acho
+        que merece um espaço especial nesta página.
+    </p>
 
     <div class="card">
+        <h3>Do nada, você aparece.</h3>
 
         <p>
-            Às vezes eu simplesmente me pego pensando
-            em você, sem nem perceber como cheguei
-            nesse pensamento.
+            Muitas vezes estou fazendo alguma coisa completamente
+            diferente e, sem perceber, acabo pensando em você.
+            Não existe necessariamente um motivo. Às vezes é só
+            uma lembrança, uma conversa ou alguma coisa que me
+            faz lembrar do seu jeito.
         </p>
-
+        <br>
         <p>
-            Sinto sua falta quando demora para responder,
-            quando não te vejo ou quando passamos
-            um tempo sem conversar.
+            E é engraçado perceber como alguém pode aparecer
+            nos pensamentos da gente mesmo quando não está por perto.
         </p>
-
-        <p>
-            Não digo isso para que você se sinta obrigada
-            a estar sempre disponível. Só quero que saiba
-            que sua presença faz diferença nos meus dias.
-        </p>
-
     </div>
 
+    <div class="card">
+        <h3>A saudade</h3>
+
+        <p>
+            Também sinto sua falta quando não conversamos,
+            quando não consigo te ver ou quando passa um tempo
+            sem receber uma mensagem sua.
+        </p>
+        <br>
+        <p>
+            Não estou dizendo isso para que você se sinta obrigada
+            a responder rápido ou estar disponível o tempo todo.
+            Você tem sua vida, suas coisas e seu próprio tempo,
+            e eu respeito isso.
+        </p>
+        <br>
+        <p>
+            Só queria que soubesse que sua presença faz diferença
+            nos meus dias e que conversar com você é algo
+            que eu realmente gosto.
+        </p>
+    </div>
+
+</div>
 </section>
 
 <!-- CARTA -->
 
-<section>
+<section id="carta">
+<div class="container">
 
-    <h2>Uma cartinha para você</h2>
+    <div class="section-label">Capítulo 05</div>
+    <h2>Uma carta para você</h2>
 
-    <p>
-        Preparei algumas palavras que queria
-        que você lesse com carinho.
+    <p class="section-intro">
+        Talvez esta seja a parte mais importante de toda a página.
+        Porque aqui quero falar um pouco mais sobre o que sinto.
     </p>
 
-    <div class="envelope" onclick="openLetter()">
+    <div class="letter">
 
-        <span>♡</span>
-
-    </div>
-
-    <p style="font-size:14px">
-        Toque no envelope para abrir.
-    </p>
-
-    <div id="letter" class="hidden">
-
-        Isabelle,
-
-        <br><br>
-
-        Eu não sei exatamente como explicar tudo isso,
-        mas sei que você se tornou alguém muito especial
-        para mim.
-
-        <br><br>
-
-        Gosto de conversar com você, de conhecer
-        cada detalhe do seu jeito e de descobrir
-        cada vez mais sobre quem você é.
-
-        <br><br>
-
-        Não quero prometer um mundo perfeito,
-        porque sei que isso não existe.
-        Mas quero poder te fazer feliz,
-        estar ao seu lado, te apoiar,
-        ser fiel e demonstrar meus sentimentos
-        também através das minhas atitudes.
-
-        <br><br>
-
-        Quero que você se sinta respeitada,
-        valorizada e livre para ser você mesma.
-
-        <br><br>
-
-        Independentemente da sua resposta,
-        fico feliz por ter conhecido você.
-
-        <br><br>
-
-        Com carinho,
-
-        <br>
-
-        Alguém que gosta muito de você. ♡
-
-    </div>
-
-</section>
-
-<!-- FLORES -->
-
-<section>
-
-    <h2>Um pequeno jardim para você</h2>
-
-    <div class="flowers">🌷🌸🌷</div>
-
-    <p>
-        Se eu pudesse transformar todo carinho
-        que sinto em flores, acho que ainda
-        não seriam suficientes.
-    </p>
-
-    <div class="flowers">🌸💗🌸</div>
-
-</section>
-
-<!-- PEDIDO FINAL -->
-
-<section id="question">
-
-    <div class="heart">♡</div>
-
-    <h2>Chegou a hora...</h2>
-
-    <p>
-        Depois de tudo isso, existe uma pergunta
-        que eu gostaria muito de fazer.
-    </p>
-
-    <div class="card">
-
-        <h2>Isabelle, você aceita namorar comigo?</h2>
+        <h3>Oi, Belle. ♡</h3>
 
         <p>
-            Quero que você responda com sinceridade.
-            Não existe resposta errada e não quero
-            que se sinta pressionada.
+            Eu nem sei exatamente por onde começar, porque existem
+            tantas coisas que gostaria de dizer que parece difícil
+            colocar tudo em uma única carta. Mesmo assim, quero tentar.
+            Afinal, você merece saber o quanto é especial para mim.
         </p>
 
-        <div class="choices">
+        <p>
+            Quando comecei a gostar de você, no dia 19 de setembro,
+            não imaginava que estaria aqui, criando uma página inteira
+            para tentar demonstrar tudo isso. Acho engraçado pensar
+            em como as coisas podem mudar e em como alguém pode
+            se tornar tão importante sem que a gente planeje.
+        </p>
 
-            <button class="choice" onclick="answer('Sim ♡')">
-                Sim ♡
-            </button>
+        <p>
+            Aos poucos, comecei a gostar cada vez mais de conversar
+            com você. Gosto das suas mensagens, das suas respostas,
+            do seu jeito de falar e até das pequenas coisas que talvez
+            você nem perceba que faz.
+        </p>
 
-            <button class="choice" onclick="answer('Quero pensar')">
-                Quero pensar
-            </button>
+        <h3>Você é especial do seu jeito</h3>
 
-            <button class="choice" onclick="answer('Não')">
-                Não
-            </button>
+        <p>
+            Uma das coisas que mais gosto em você é justamente
+            a maneira como você é. Sua personalidade, sua gentileza,
+            seu jeitinho fofo e a forma como conversa comigo.
+            Não quero que você pense que gosto apenas de algumas
+            características suas. Gosto de conhecer você como pessoa.
+        </p>
 
+        <p>
+            Eu gosto do seu sorriso, dos seus olhos, da sua mecha
+            descolorida e de tantos outros detalhes. Mas, acima de tudo,
+            gosto da pessoa que existe por trás de tudo isso.
+        </p>
+
+        <p>
+            Talvez eu repare em coisas que você nem imagina.
+            Talvez eu guarde pequenas lembranças de conversas
+            que para você foram completamente normais.
+            Mas é justamente isso: algumas coisas simples acabam
+            significando muito para mim quando envolvem você.
+        </p>
+
+        <h3>Sobre sentir sua falta</h3>
+
+        <p>
+            Às vezes sinto saudade de você em momentos aleatórios.
+            Posso estar distraído, fazendo qualquer outra coisa,
+            e de repente me pego pensando em como seria legal
+            conversar com você naquele momento.
+        </p>
+
+        <p>
+            E quando passamos um tempo sem conversar,
+            percebo ainda mais o quanto gosto da sua companhia.
+            Não quero que isso seja uma cobrança ou uma obrigação.
+            Quero que você tenha liberdade para ser você mesma,
+            respeitando seu tempo e suas vontades.
+        </p>
+
+        <p>
+            Só quero que saiba que, mesmo nos dias mais comuns,
+            você consegue ser uma lembrança muito bonita.
+        </p>
+
+        <h3>O que eu gostaria de viver</h3>
+
+        <p>
+            Se algum dia tivermos a oportunidade de construir
+            algo juntos, quero que seja algo verdadeiro.
+            Não quero um relacionamento feito apenas de palavras
+            bonitas ou promessas que ficam esquecidas depois.
+        </p>
+
+        <p>
+            Quero demonstrar carinho nas pequenas atitudes,
+            estar presente nos momentos bons e também nos difíceis,
+            ouvir você, respeitar suas opiniões e comemorar
+            suas conquistas.
+        </p>
+
+        <p>
+            Quero ser alguém com quem você possa conversar
+            tranquilamente, alguém que respeite seus limites,
+            que confie em você e que também mereça sua confiança.
+        </p>
+
+        <p>
+            Quero ser fiel, sincero e companheiro.
+            Quero aprender com você, reconhecer meus erros
+            quando necessário e construir algo em que os dois
+            se sintam felizes e respeitados.
+        </p>
+
+        <h3>Não quero que você mude por mim</h3>
+
+        <p>
+            Não espero que você seja perfeita, porque ninguém é.
+            Não quero que esconda seus sentimentos, finja estar bem
+            ou deixe de fazer suas coisas para me agradar.
+            Quero conhecer você de verdade, inclusive nos dias
+            em que as coisas não estiverem tão boas.
+        </p>
+
+        <p>
+            Quero que você continue tendo seus sonhos,
+            suas amizades, seus momentos e sua individualidade.
+            Gostar de alguém também é respeitar o espaço dessa pessoa.
+        </p>
+
+        <h3>Por que fiz tudo isso?</h3>
+
+        <p>
+            Porque achei que uma mensagem comum não seria suficiente
+            para reunir tudo o que queria dizer. Então resolvi criar
+            este pequeno lugar, com datas, lembranças, palavras
+            e detalhes que têm significado para mim.
+        </p>
+
+        <p>
+            Talvez algumas partes sejam simples.
+            Talvez outras sejam um pouco exageradas.
+            Mas cada uma delas foi pensada com carinho.
+            Queria que você pudesse ler tudo com calma e perceber
+            que não fiz isso de qualquer jeito.
+        </p>
+
+        <p>
+            Não sei exatamente o que você vai sentir ao chegar
+            até aqui, e não quero determinar sua resposta.
+            Só espero que consiga entender o quanto gosto de você
+            e o quanto fico feliz por ter tido a oportunidade
+            de te conhecer melhor.
+        </p>
+
+        <h3>Uma última coisa...</h3>
+
+        <p>
+            Independentemente da sua resposta, quero que saiba
+            que não precisa se sentir pressionada.
+            Seus sentimentos importam, suas escolhas importam
+            e quero que você seja sincera comigo.
+        </p>
+
+        <p>
+            Obrigado por ser essa pessoa tão especial.
+            Obrigado pelas conversas, pelos momentos e por todas
+            as pequenas coisas que fizeram eu chegar até aqui.
+        </p>
+
+        <p>
+            Eu gosto muito de você, Belle.
+            E espero que esta página consiga transmitir
+            pelo menos um pouquinho de tudo isso.
+        </p>
+
+        <div class="signature">
+            Com carinho, ♡
         </div>
-
-        <div id="answerMessage"></div>
 
     </div>
 
+</div>
+</section>
+
+<!-- SURPRESA -->
+
+<section style="background:#fff;">
+<div class="container">
+
+    <div class="section-label">Uma pequena surpresa</div>
+    <h2>Antes de continuar...</h2>
+
+    <p class="section-intro">
+        Existem algumas mensagens escondidas por aqui.
+        Acho que você merece descobrir pelo menos uma.
+    </p>
+
+    <div class="surprise">
+        <button onclick="revealMessage(1)">
+            Abrir uma mensagem ♡
+        </button>
+        <p id="message1" class="hidden">
+            Se eu pudesse guardar alguns momentos em pequenos potes,
+            provavelmente escolheria aqueles em que estou conversando
+            com você. 🌷
+        </p>
+    </div>
+
+    <div class="surprise">
+        <button onclick="revealMessage(2)">
+            Outra surpresa...
+        </button>
+        <p id="message2" class="hidden">
+            Você talvez não perceba, mas tem um jeitinho especial
+            de tornar meus dias mais interessantes. ♡
+        </p>
+    </div>
+
+    <div class="surprise">
+        <button onclick="revealMessage(3)">
+            A última mensagem
+        </button>
+        <p id="message3" class="hidden">
+            Esta página pode acabar, mas ainda existem muitas
+            coisas bonitas que eu gostaria de viver e descobrir.
+            ✨
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- PEDIDO -->
+
+<section id="proposal">
+<div class="proposal-box">
+
+    <div class="section-label">Capítulo final</div>
+
+    <h2>Isabelle, você aceita namorar comigo?</h2>
+
+    <p>
+        Depois de tudo isso, acho que chegou a hora
+        de fazer a pergunta que me trouxe até aqui.
+    </p>
+
+    <p>
+        Eu gostaria muito de construir algo especial com você,
+        com carinho, respeito, confiança e sinceridade.
+    </p>
+
+    <p>
+        Mas quero que sua resposta seja verdadeira.
+        Não existe resposta errada e você pode escolher
+        aquilo que realmente sente.
+    </p>
+
+    <div class="answers">
+
+        <button onclick="answer('Sim ♡')">
+            Sim ♡
+        </button>
+
+        <button onclick="answer('Quero pensar')">
+            Quero pensar
+        </button>
+
+        <button onclick="answer('Não')">
+            Não
+        </button>
+
+    </div>
+
+    <div id="answerMessage"></div>
+
+</div>
 </section>
 
 <footer>
-
-    Feito com carinho, especialmente para você. ♡
-
+    Feito com muito carinho para Isabelle. ♡
+    <br>
+    Uma história que começou em 19 de setembro.
     <br><br>
-
-    Isabelle, você é especial.
-
+    Fim desta página... talvez começo de algo novo.
 </footer>
+
+<button id="admin" onclick="openAdmin()">
+    ⚙ Minhas respostas
+</button>
 
 </div>
 
 <script>
 
-/* SENHA */
+/* CONFIGURAÇÕES */
 
 const ACCESS_CODE = "1511";
 
-function checkPassword() {
+/*
+Quando configurarmos o Google Planilhas,
+vamos colocar o endereço da conexão aqui.
+*/
+const RESPONSE_URL = "";
 
-    const input = document.getElementById("password").value;
+/*
+Depois colocaremos o endereço privado
+da sua planilha aqui.
+*/
+const SHEET_URL = "";
 
-    if (input === ACCESS_CODE) {
+/* ENTRAR */
 
-        document.getElementById("passwordScreen")
-            .classList.add("hidden");
+function enterSite() {
+    const password = document.getElementById("password").value;
 
-        document.getElementById("website")
-            .classList.remove("hidden");
-
-        window.scrollTo(0, 0);
-
+    if(password === ACCESS_CODE) {
+        document.getElementById("access").classList.add("hidden");
+        document.getElementById("website").classList.remove("hidden");
+        window.scrollTo(0,0);
     } else {
-
-        document.getElementById("wrongPassword").textContent =
-            "Senha incorreta. Tente novamente. ♡";
-
+        document.getElementById("error").innerText =
+        "Essa não é a senha. Tente novamente.";
     }
-
 }
 
-/* ENTER PARA CONFIRMAR */
-
-document.getElementById("password")
-.addEventListener("keydown", function(e) {
-
-    if (e.key === "Enter") {
-        checkPassword();
-    }
-
+document.getElementById("password").addEventListener("keydown", function(e) {
+    if(e.key === "Enter") enterSite();
 });
 
-/* ABRIR CARTA */
+/* SURPRESAS */
 
-function openLetter() {
-
-    const letter = document.getElementById("letter");
-
-    letter.classList.toggle("hidden");
-
-    if (!letter.classList.contains("hidden")) {
-
-        setTimeout(() => {
-
-            letter.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-
-        }, 100);
-
-    }
-
+function revealMessage(number) {
+    const message = document.getElementById("message" + number);
+    message.classList.toggle("hidden");
 }
 
 /* RESPOSTAS */
 
-function answer(choice) {
+async function answer(choice) {
 
-    const messages = {
+    const message = document.getElementById("answerMessage");
 
-        "Sim ♡":
-        "Você acabou de deixar meu dia ainda mais especial. ♡",
+    if(choice === "Sim ♡") {
+        message.innerHTML =
+        "Você acabou de deixar alguém muito feliz. ♡";
+    }
 
-        "Quero pensar":
-        "Tudo bem. Respeito seu tempo. Não precisa ter pressa. ♡",
+    else if(choice === "Quero pensar") {
+        message.innerHTML =
+        "Tudo bem! Pense com calma. Não quero que você se sinta pressionada. ♡";
+    }
 
-        "Não":
-        "Tudo bem, Isabelle. Obrigado por ser sincera comigo. Continuo desejando coisas boas para você. ♡"
+    else {
+        message.innerHTML =
+        "Obrigado por ser sincera comigo. Respeito sua decisão. ♡";
+    }
 
-    };
+    /*
+    Por enquanto, a resposta fica salva
+    apenas neste navegador.
+    A conexão remota será adicionada depois.
+    */
 
-    document.getElementById("answerMessage").textContent =
-        messages[choice];
-
-    // Salva apenas no navegador de quem respondeu.
     localStorage.setItem("respostaIsabelle", choice);
 
+    if(RESPONSE_URL) {
+        try {
+            await fetch(RESPONSE_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify({
+                    choice: choice,
+                    date: new Date().toISOString()
+                })
+            });
+        } catch(error) {
+            console.log("Não foi possível enviar a resposta.");
+        }
+    }
+}
+
+/* ÁREA DO RESPONSÁVEL */
+
+function openAdmin() {
+
+    if(SHEET_URL) {
+        window.open(SHEET_URL, "_blank");
+        return;
+    }
+
+    alert(
+        "A área de respostas ainda está sendo configurada. " +
+        "Depois vamos conectar o Google Planilhas aqui!"
+    );
 }
 
 </script>
